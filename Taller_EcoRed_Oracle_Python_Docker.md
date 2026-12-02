@@ -46,6 +46,8 @@ Frontend base: [EcoRed estática](https://github.com/adanbeltran/ecored-estatica
 | Password | Contraseña propia |
 
 Si Always Free no está disponible en la región principal de la cuenta, utiliza una instancia proporcionada por el docente. No contrates recursos de pago sin autorización.
+<img width="2350" height="1178" alt="image" src="https://github.com/user-attachments/assets/70ccb079-1da5-4158-a9ca-1333725f64cc" />
+Acá se esta mostrando la creación exitosa de la base de datos
 
 ### Paso 1.2. Configurar el acceso a la base de datos
 
@@ -71,10 +73,14 @@ ALTER USER ecored QUOTA 20M ON DATA;
 ```
 
 ADMIN se utiliza solamente para preparar el usuario y sus permisos. ECORED será propietario de sus tablas y el usuario de conexión de Python.
+<img width="2736" height="1446" alt="image" src="https://github.com/user-attachments/assets/8834f898-285e-424c-8ca5-1b354521fad7" />
+Acá se creo el usuario exitosamente
 
 ### Paso 1.4. Habilitar el acceso web de ECORED
 
 Sin cerrar la sesión de ADMIN, abre **Administration > Database Users** en Database Actions. Localiza ECORED, edita el usuario, activa **Web Access** y guarda. Verifica que aparezca **REST Enabled** y copia la URL de acceso que aparece en la tarjeta del usuario.
+<img width="2766" height="1292" alt="image" src="https://github.com/user-attachments/assets/ccd200a2-deea-4644-86d6-dfc789c5cd73" />
+Acá ya se ha dado el permiso al usuario para que se pueda conectar.
 
 > 🎥 **Video de apoyo:** Creación Usuario Ecored y activar acceso web.
 >
@@ -82,6 +88,8 @@ Sin cerrar la sesión de ADMIN, abre **Administration > Database Users** en Data
 
 
 ### Paso 1.5. Conectarse como ECORED
+<img width="2758" height="1272" alt="image" src="https://github.com/user-attachments/assets/6281f59e-16cf-410e-96f7-25abbb2158ab" />
+Acá ya se ha ingresado con el usuario ECORED
 
 Cierra la sesión de ADMIN. Abre la URL copiada e ingresa con el usuario ECORED y su contraseña. Selecciona **SQL** y ejecuta:
 
@@ -114,6 +122,8 @@ erDiagram
         VARCHAR2 ubicacion
     }
 ```
+<img width="2758" height="1266" alt="image" src="https://github.com/user-attachments/assets/6aa5e794-98c5-4934-9374-017dbcdd60e5" />
+Acá ya se hace la creación de las tablas, antes de que se pruebe que se han creado correctamente
 
 En la hoja SQL de ECORED, ejecuta el siguiente script con **Run Script**. Las tablas se crearán en su propio esquema.
 
@@ -148,11 +158,16 @@ SELECT * FROM materiales;
 ```
 
 Al principio estarán vacías. Comprueba también que pertenecen al usuario conectado:
+<img width="2780" height="1270" alt="image" src="https://github.com/user-attachments/assets/c7448c06-d564-4ead-af5c-a1261105b3bb" />
+Acá se ha comprobado que se han creado pero estan vacias
 
 ```sql
 SELECT table_name FROM user_tables
 WHERE table_name IN ('EMPRESAS', 'MATERIALES');
 ```
+<img width="2768" height="1186" alt="image" src="https://github.com/user-attachments/assets/a45c494b-dea5-47eb-a752-9a6987a42042" />
+Acá se comprueba a que usuario esta conectado
+
 
 > 🎥 **Video de apoyo:** Login con usuario ECORED y Creación de tablas.
 >
@@ -169,6 +184,8 @@ git clone https://github.com/adanbeltran/ecored-oracle.git
 cd ecored-oracle
 code .
 ```
+<img width="2868" height="1534" alt="image" src="https://github.com/user-attachments/assets/134c4e89-0cea-4953-ae57-aebc36f3b141" />
+Se duplica el git del profesor
 
 ### Paso 2.2. Identificar los archivos
 
@@ -186,6 +203,8 @@ ecored-oracle/
 ```
 
 `frontend/` contiene la interfaz; `app.py` contiene el backend; `requirements.txt` contiene las dependencias. No se requiere programar el frontend ni el backend.
+<img width="2854" height="1512" alt="image" src="https://github.com/user-attachments/assets/ba40c2f7-c9d7-4d45-a8c6-08988d56da8d" />
+Se le agrega el. al archivo para que funcione
 
 ## Fase 3. Configurar la conexión a Oracle
 
@@ -204,6 +223,8 @@ Verifique que tiene activado Acces Control List
 <img width="390" height="128" alt="image" src="https://github.com/user-attachments/assets/e347cb58-a22a-4443-acd3-b39ca0545f4c" />
 
 
+<img width="2740" height="874" alt="image" src="https://github.com/user-attachments/assets/4699497b-7699-4d4f-a9ce-f5ec3b2f979d" />
+Acá se hace los pasos anteriores 
 
 En la instancia de OCI, selecciona **Database connection**. En **TLS authentication**, selecciona **TLS** (no Mutual TLS). Copia la cadena completa del servicio `ecored_low` (o el servicio LOW mostrado por OCI), sin el nombre del alias ni el signo igual que lo separa del descriptor. Debe ser el descriptor que empieza por `(description=`. No necesitas descargar un wallet.
 
@@ -228,6 +249,9 @@ DB_DSN=REEMPLAZAR_CON_CADENA_TLS
 
 Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa la contraseña del usuario ECORED, no la de ADMIN. No publiques `.env` ni lo muestres en el video.
 
+<img width="2744" height="1428" alt="image" src="https://github.com/user-attachments/assets/68188fa2-a66f-4964-ba1d-7710accecd3f" />
+Se cambian los datos, por los que son
+
 ## Fase 4. Ejecutar y probar desde VS Code
 
 ### Paso 4.1. Instalar las dependencias
@@ -236,12 +260,16 @@ Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa 
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+<img width="2136" height="1388" alt="image" src="https://github.com/user-attachments/assets/70bda0de-e217-42bf-81b9-9d33bd27095e" />
+Se crea el entorno virtual y se intalan las dependencias
 
 ### Paso 4.2. Ejecutar el backend
 
 ```powershell
 .\.venv\Scripts\python.exe app.py
 ```
+<img width="910" height="206" alt="image" src="https://github.com/user-attachments/assets/e8f8bfed-b9d2-4d6b-a49f-2b91dc7d88bb" />
+Acá se comprueba que se tiene el JSON, lo que quiere decir que ya se esta conectado a Oracle y se puede abrir
 
 Abre http://localhost:5000/api/estado. El resultado esperado es:
 
@@ -254,6 +282,9 @@ Si falla, verifica la IP autorizada, el estado Available, la cadena TLS y las cr
 ### Paso 4.3. Registrar una empresa
 
 Abre http://localhost:5000, utiliza el acceso simulado y registra:
+<img width="878" height="694" alt="image" src="https://github.com/user-attachments/assets/a5c873c0-6050-458e-a3d4-929f6f8f3ae6" />
+Se ingresa antes de hacer lo siguiente:
+
 
 | Campo | Valor |
 |---|---|
@@ -263,6 +294,8 @@ Abre http://localhost:5000, utiliza el acceso simulado y registra:
 | Sector | Reciclaje |
 
 Pulsa **Guardar empresa**.
+<img width="906" height="822" alt="image" src="https://github.com/user-attachments/assets/e0733914-06a3-4731-8d0d-437723f186fe" />
+Acá se crea la empresa y queda guardada exitosamente
 
 ### Paso 4.4. Registrar un material
 
@@ -278,6 +311,10 @@ En Materiales registra:
 
 Pulsa **Guardar publicación**.
 
+<img width="884" height="756" alt="image" src="https://github.com/user-attachments/assets/34f15ee9-76c3-49af-9ae9-81b924ff1523" />
+Se agrega en materiales la publicación
+
+
 ### Paso 4.5. Verificar la información en Oracle
 
 En Database Actions, ingresa con ECORED y ejecuta:
@@ -286,6 +323,8 @@ En Database Actions, ingresa con ECORED y ejecuta:
 SELECT * FROM empresas;
 SELECT * FROM materiales;
 ```
+<img width="2750" height="1296" alt="image" src="https://github.com/user-attachments/assets/571cf702-e760-42ac-baf2-2798ddb63ad0" />
+Se comprueba que se guardo la información de materiales
 
 Comprueba la relación entre ambas tablas:
 
@@ -294,8 +333,13 @@ SELECT e.nombre, m.tipo_material, m.cantidad, m.unidad
 FROM empresas e
 JOIN materiales m ON e.id_empresa = m.id_empresa;
 ```
+<img width="2762" height="1280" alt="image" src="https://github.com/user-attachments/assets/0a22cae2-ca7d-448f-881d-7fe62ef876fb" />
+Se comprueba la relación entre ambas tablas
+
 
 Detén el backend con `Ctrl+C`.
+<img width="2842" height="1522" alt="image" src="https://github.com/user-attachments/assets/2911d3e1-8358-42c7-8321-97e1b1a59e54" />
+Se finaliza el servidor local
 
 ## Fase 5. Construir y ejecutar el contenedor Docker
 
@@ -313,6 +357,9 @@ COPY frontend/ frontend/
 EXPOSE 5000
 CMD ["python", "app.py"]
 ```
+<img width="2766" height="1508" alt="image" src="https://github.com/user-attachments/assets/e3fff0de-f5c1-4f5a-9ea0-123e693e3ff3" />
+Se crea el archivo dockerfile
+
 
 `FROM` selecciona Python, `WORKDIR` establece la carpeta de trabajo, `COPY` copia archivos, `RUN` instala dependencias, `EXPOSE` documenta el puerto y `CMD` inicia el backend.
 
@@ -324,14 +371,21 @@ Abre Docker Desktop y ejecuta en la terminal:
 docker build -t ecored-oracle:v1 .
 docker images
 ```
+<img width="2302" height="1460" alt="image" src="https://github.com/user-attachments/assets/40ed4661-6300-4ef8-82c8-f32b278d9d69" />
+Se construye la imagen
 
 En **Images** comprueba que aparezca `ecored-oracle:v1`.
+<img width="1918" height="786" alt="image" src="https://github.com/user-attachments/assets/00618bed-c7d7-4c4b-bb60-3c18c4b1e48b" />
+Se verifica que se crearon exaitosamente
+
 
 ### Paso 5.3. Ejecutar el contenedor
 
 ```powershell
 docker run -d --name ecored-container -p 127.0.0.1:8080:5000 --env-file .env ecored-oracle:v1
 ```
+<img width="2840" height="1468" alt="image" src="https://github.com/user-attachments/assets/f85c0c1f-0a26-40e6-b52b-cbd4c0d0eda8" />
+Se comprueba en la app que si esta corriendo
 
 `-p` conecta el puerto 8080 local con el 5000 del contenedor. `--env-file` proporciona las variables de conexión sin incorporarlas a la imagen. En Docker Desktop selecciona **Containers** y comprueba el estado del contenedor.
 
@@ -345,8 +399,20 @@ Abre http://localhost:8080. Ingresa con el acceso simulado, comprueba los regist
 docker stop ecored-container
 docker start ecored-container
 ```
+<img width="884" height="900" alt="image" src="https://github.com/user-attachments/assets/9e2337fc-0d5c-4cbb-a066-cd6960ce2a02" />
+Se crea la empresa para comprobar el funcionamiento{
+<img width="950" height="1024" alt="image" src="https://github.com/user-attachments/assets/1df5643d-9145-4079-b928-865dcf684f39" />
+Se crea el material y funciona exitosamente
 
 Vuelve a abrir http://localhost:8080 y comprueba que los registros continúan disponibles.
+<img width="2426" height="1388" alt="image" src="https://github.com/user-attachments/assets/0fba2a56-632b-4f05-9a64-d3fe66f7b561" />
+<img width="2878" height="1620" alt="image" src="https://github.com/user-attachments/assets/22db4e18-57d7-410c-b5e4-2bfda0e70fb7" />
+Se reinicia el contenedor
+
+<img width="942" height="1026" alt="image" src="https://github.com/user-attachments/assets/1518bb20-051b-4cc5-815b-38f320ec74d5" />
+Se atualiza la pagina y siguen los datos registrados correctamente
+
+
 
 ## Reto y entregable
 
